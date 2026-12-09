@@ -147,7 +147,7 @@ body{background-image:radial-gradient(circle at 85% 6%,rgb(255 255 255/.95),tran
 .appearance{margin-top:.8rem;max-width:42rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.65rem 1rem}
 .appearance summary{cursor:pointer;font-weight:700}.appearance-options{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;align-items:center;padding-top:.7rem;font-size:.9rem}.appearance-options label{display:flex;align-items:center;gap:.4rem}.appearance-options input{accent-color:var(--pink-d)}.appearance-options input[type=range]{width:7rem}.appearance-options button{font-size:.85rem}
 </style>
-</head>
+<style>.impact{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:1.2rem;margin:1.2rem 0;color:var(--ink)}.impact[hidden]{display:none}.impact h3{margin:0 0 .4rem}.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.65rem}.impact-stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.65rem .8rem}.impact-stat strong{display:block;font-size:1.55rem;line-height:1.2;color:var(--ink)}.impact-stat span,.impact small{color:var(--muted)}.impact small{display:block;margin-top:.65rem}.metric-tag{display:block;margin-top:.4rem;font-weight:700;color:var(--ink);font-size:.85rem}</style></head>
 <body>
 <header>
   <div class="wrap">
@@ -183,6 +183,8 @@ body{background-image:radial-gradient(circle at 85% 6%,rgb(255 255 255/.95),tran
     <div class="wrap">
       <h2>Work</h2>
       <p class="sub">Filter by discipline, then open a project to swipe through the full pieces.</p>
+      <div class="impact"><h3>Social media impact.</h3><p>Account-wide results for UTRGV Engaged Scholarship &amp; Learning during Fall 2026, reflecting the team’s collective marketing efforts.</p><div class="impact-grid"><div class="impact-stat"><strong>89,020</strong><span>Combined organic views</span></div><div class="impact-stat"><strong>59,909</strong><span>Instagram organic views · +137.6%</span></div><div class="impact-stat"><strong>13.4K</strong><span>Instagram reach · +211.5%</span></div><div class="impact-stat"><strong>1.8K</strong><span>Instagram interactions · +129%</span></div><div class="impact-stat"><strong>29,111</strong><span>Facebook organic views · +2.1%</span></div><div class="impact-stat"><strong>125</strong><span>Instagram posts and stories · +45.3% publishing</span></div><div class="impact-stat"><strong>5h 53m</strong><span>Facebook watch time · +171.6%</span></div><div class="impact-stat"><strong>0</strong><span>Paid ad views on both platforms</span></div></div><small>Source: Meta Business Suite, September 1–December 9, 2026. Growth compared with the preceding reporting period. Platform-specific organic totals are summed without adding crossposted views a second time.</small></div>
+      <div class="impact"><h3>Creativity with impact.</h3><p>Performance across four selected social posts for UTRGV Engaged Scholarship &amp; Learning.</p><div class="impact-grid"><div class="impact-stat"><strong>15,052</strong><span>Content views</span></div><div class="impact-stat"><strong>413</strong><span>Interactions</span></div><div class="impact-stat"><strong>320</strong><span>Likes</span></div><div class="impact-stat"><strong>62</strong><span>Shares</span></div></div><small>Includes the ES² flying flyers reel (5,619 views, 49 shares), Rapunzel, Borrow a Piece of Paper and Meet the Team. Insights as of December 9, 2026; includes Facebook views where crossposted.</small></div>
       <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
       <div class="grid" id="grid"></div>
     </div>
@@ -240,14 +242,14 @@ body{background-image:radial-gradient(circle at 85% 6%,rgb(255 255 255/.95),tran
 </main>
 <footer><div class="wrap">&copy; <span id="yr"></span> Italia Gonzalez.</div></footer>
 
-<details class="radio"><summary>♫ Italia’s little radio</summary><p><strong>Human Nature</strong> · Michael Jackson<br>One of my personal favorites ♡</p><audio id="bgMusic" controls loop preload="none"></audio><p id="musicNote">Choose a local audio file to listen privately.</p><input id="musicFile" type="file" accept="audio/*" aria-label="Choose background music"><p><a href="https://www.youtube.com/results?search_query=Michael+Jackson+Human+Nature+official" target="_blank" rel="noopener">Find the song on YouTube ↗</a></p></details>
+<details class="radio"><summary>♫ Italia’s little radio</summary><p><strong>Human Nature</strong> · Michael Jackson<br>One of my personal favorites ♡</p><audio id="bgMusic" src="audio/human-nature.mp3" controls loop preload="none"></audio><p id="musicNote">Press play to listen. Music is off by default.</p><input id="musicFile" type="file" accept="audio/*" aria-label="Choose background music"><p><a href="https://www.youtube.com/results?search_query=Michael+Jackson+Human+Nature+official" target="_blank" rel="noopener">Find the song on YouTube ↗</a></p></details>
 <dialog id="dlg" aria-labelledby="dTitle">
   <div class="viewer" id="viewer"><div class="track" id="track" tabindex="0" aria-label="Project images, swipe or use arrow keys"></div><button class="arrow prev" id="prev" type="button" aria-label="Previous image">&#8249;</button><button class="arrow next" id="next" type="button" aria-label="Next image">&#8250;</button><div class="dots" id="dots"></div></div>
   <div class="body">
     <h3 id="dTitle"></h3>
     <p id="dSummary"></p>
     <p class="result" id="dResult" hidden></p>
-    <dl id="dMeta"></dl>
+    <dl id="dMeta"></dl><div class="impact" id="dStats" hidden></div>
     <div class="cta"><a class="btn" id="dLink" target="_blank" rel="noopener">View project</a><button class="btn ghost" id="dClose" type="button">Close</button></div>
   </div>
 </dialog>
@@ -397,9 +399,7 @@ const PROJECTS = [
     "role": "Campaign materials and social content",
     "slides": [
       "images/flyer-abstracts.jpg",
-      "images/flyer-creative-works.jpg",
-      "images/fff-turkey-4.jpg",
-      "images/fff-thanksgiving-4.jpg"
+      "images/flyer-creative-works.jpg"
     ],
     "tools": "",
     "result": "",
@@ -428,10 +428,10 @@ const PROJECTS = [
     "summary": "A tri-fold brochure introducing the office, its staff and how to get involved, designed in English and Spanish.",
     "role": "Graphic design",
     "slides": [
-      "images/brochure-en-1.jpg",
-      "images/brochure-en-2.jpg",
-      "images/brochure-es-1.jpg",
-      "images/brochure-es-2.jpg"
+      "images/brochure-en-1.webp",
+      "images/brochure-en-2.webp",
+      "images/brochure-es-1.webp",
+      "images/brochure-es-2.webp"
     ],
     "tools": "",
     "result": "",
@@ -447,38 +447,96 @@ const PROJECTS = [
     "slides": [
       "images/team-cover.jpg",
       "images/team-chapman.jpg",
-      "images/team-ganesan.jpg",
-      "images/team-foy.jpg",
       "images/team-pacheco.jpg",
-      "images/team-gonzalez.jpg",
-      "images/team-sanchez.jpg",
+      "images/team-foy.jpg",
+      "images/team-ganesan.jpg",
       "images/team-apreku.jpg",
+      "images/team-sanchez.jpg",
       "images/team-reyna.jpg",
-      "images/team-hernandez.jpg",
+      "images/team-garcia.jpg",
+      "images/team-gonzalez.jpg",
       "images/team-paz.jpg",
-      "images/team-garcia.jpg"
+      "images/team-hernandez.jpg"
     ],
     "tools": "",
     "result": "",
-    "link": ""
+    "link": "",
+    "stats": {
+      "Views": 2620,
+      "Viewers": 884,
+      "Likes": 62,
+      "Comments": 3,
+      "Reposts": 4,
+      "Shares": 11,
+      "Saves": 1,
+      "New followers": 1
+    }
   },
   {
-    "title": "Short-Form Reels",
+    "title": "Rapunzel — ES² Reel",
     "cat": "Content",
     "hue": 330,
     "job": "UTRGV Engaged Scholarship & Learning",
     "unit": "videos",
-    "summary": "Three short vertical videos made for the office's social channels, including the ES² Rapunzel reel.",
+    "summary": "A playful short-form video promoting ES².",
     "role": "Video concept and editing",
     "slides": [
       {
         "v": "videos/rapunzel-es2.mp4",
         "p": "videos/rapunzel-es2.jpg"
-      },
+      }
+    ],
+    "tools": "",
+    "result": "",
+    "link": "",
+    "stats": {
+      "Views": 5330,
+      "Viewers": 3560,
+      "Likes": 73,
+      "Comments": 1,
+      "Reposts": 3,
+      "Shares": 2,
+      "Saves": 3,
+      "New followers": 1
+    }
+  },
+  {
+    "title": "Borrow a Piece of Paper",
+    "cat": "Content",
+    "hue": 330,
+    "job": "UTRGV Engaged Scholarship & Learning",
+    "unit": "videos",
+    "summary": "A short campus-themed social video.",
+    "role": "Video concept and editing",
+    "slides": [
       {
         "v": "videos/borrow-paper.mp4",
         "p": "videos/borrow-paper.jpg"
-      },
+      }
+    ],
+    "tools": "",
+    "result": "",
+    "link": "",
+    "stats": {
+      "Views": 1483,
+      "Viewers": 702,
+      "Likes": 25,
+      "Comments": 0,
+      "Reposts": 0,
+      "Shares": 0,
+      "Saves": 0,
+      "New followers": 0
+    }
+  },
+  {
+    "title": "K-Drama Inspired Reel",
+    "cat": "Content",
+    "hue": 330,
+    "job": "UTRGV Engaged Scholarship & Learning",
+    "unit": "videos",
+    "summary": "A short campus video inspired by K-drama storytelling.",
+    "role": "Video concept and editing",
+    "slides": [
       {
         "v": "videos/kdrama-reel.mp4",
         "p": "videos/kdrama-reel.jpg"
@@ -556,6 +614,7 @@ function makeCard(p){
   m.innerHTML = "<h3></h3><span class='tag'></span>";
   m.querySelector("h3").textContent = p.title;
   m.querySelector(".tag").textContent = (p.feat ? "Featured" : p.cat) + ((p.slides.length > 1 || p.unit === "videos") ? " \u00b7 " + p.slides.length + " " + (p.slides.length === 1 && p.unit === "videos" ? "video" : (p.unit || "slides")) : "");
+  if(p.stats){const t=document.createElement("span");t.className="metric-tag";t.textContent=p.stats.Views.toLocaleString()+" views";m.append(t);}
   card.append(c, m);
   card.onclick = () => openProject(p);
   return card;
@@ -605,6 +664,7 @@ function openProject(p){
   $("#dTitle").textContent = p.title;
   $("#dSummary").textContent = p.summary;
   const r = $("#dResult"); r.textContent = p.result; r.hidden = !p.result;
+  const ds = $("#dStats"); ds.replaceChildren(); ds.hidden=!p.stats; if(p.stats){const h=document.createElement('h3');h.textContent='Project performance';ds.append(h);const g=document.createElement('div');g.className='impact-grid';Object.entries(p.stats).forEach(([k,v])=>{const b=document.createElement('div');b.className='impact-stat';const n=document.createElement('strong');n.textContent=v.toLocaleString();const l=document.createElement('span');l.textContent=k;b.append(n,l);g.append(b)});ds.append(g);const note=document.createElement('small');note.textContent='Social insights as of December 9, 2026; includes Facebook where crossposted.';ds.append(note);}
   const meta = $("#dMeta"); meta.replaceChildren();
   [["Job", p.job], ["Role", p.role], ["Tools", p.tools]].forEach(([k, v]) => {
     if (!v) return;
@@ -641,7 +701,7 @@ $("#copy").onclick = async () => {
 };
 $("#yr").textContent = new Date().getFullYear();
 
-(()=>{const r=document.documentElement,m=document.getElementById('mode'),h=document.getElementById('hSlider'),a=document.getElementById('bgMusic');let localUrl;const get=k=>{try{return localStorage.getItem(k)}catch{return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};function mode(v){r.dataset.mode=v;m.textContent=v==='dark'?'☀ Day mode':'☾ Night mode';m.setAttribute('aria-pressed',String(v==='dark'));save('italia-mode',v)}mode(get('italia-mode')==='dark'?'dark':'light');m.onclick=()=>mode(r.dataset.mode==='dark'?'light':'dark');const old=get('italia-hue');if(old!==null&&Number.isFinite(+old)){h.value=old;r.style.setProperty('--h',h.value)}h.addEventListener('input',()=>save('italia-hue',h.value));a.volume=.25;document.getElementById('musicFile').addEventListener('change',e=>{if(!e.target.files[0])return;a.pause();if(localUrl)URL.revokeObjectURL(localUrl);localUrl=URL.createObjectURL(e.target.files[0]);a.src=localUrl;document.getElementById('musicNote').textContent='Ready to play — music stays off until you press play.'});document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO')a.pause();else if(e.target===a)document.querySelectorAll('video').forEach(v=>v.pause())},true)})();
+(()=>{const r=document.documentElement,m=document.getElementById('mode'),h=document.getElementById('hSlider'),a=document.getElementById('bgMusic');let localUrl;const get=k=>{try{return localStorage.getItem(k)}catch{return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};function mode(v){r.dataset.mode=v;m.textContent=v==='dark'?'☀ Day mode':'☾ Night mode';m.setAttribute('aria-pressed',String(v==='dark'));save('italia-mode',v)}mode(get('italia-mode')==='dark'?'dark':'light');m.onclick=()=>mode(r.dataset.mode==='dark'?'light':'dark');const old=get('italia-hue');if(old!==null&&Number.isFinite(+old)){h.value=old;r.style.setProperty('--h',h.value)}h.addEventListener('input',()=>save('italia-hue',h.value));a.volume=.25;a.addEventListener("error",()=>{document.getElementById("musicNote").textContent="Audio unavailable. Check that audio/human-nature.mp3 is uploaded, or choose a local file."});document.getElementById('musicFile').addEventListener('change',e=>{if(!e.target.files[0])return;a.pause();if(localUrl)URL.revokeObjectURL(localUrl);localUrl=URL.createObjectURL(e.target.files[0]);a.src=localUrl;document.getElementById('musicNote').textContent='Ready to play — music stays off until you press play.'});document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO')a.pause();else if(e.target===a)document.querySelectorAll('video').forEach(v=>v.pause())},true)})();
 
 (()=>{const r=document.documentElement,d=document.getElementById('showDots'),i=document.getElementById('dotIntensity'),p=document.getElementById('showPaper'),o=document.getElementById('dotValue');const key='italia-reading';try{const v=JSON.parse(localStorage.getItem(key)||'{}');d.checked=v.dots!==false;p.checked=v.paper!==false;if(typeof v.intensity==='number'&&v.intensity>=0&&v.intensity<=100)i.value=v.intensity}catch{}function apply(){r.dataset.pattern=d.checked?'dots':'plain';r.dataset.paper=p.checked?'on':'off';r.style.setProperty('--dot-strength',i.value+'%');o.value=i.value+'%';i.disabled=!d.checked;try{localStorage.setItem(key,JSON.stringify({dots:d.checked,paper:p.checked,intensity:Number(i.value)}))}catch{}}[d,i,p].forEach(e=>e.addEventListener('input',apply));document.getElementById('resetAppearance').onclick=()=>{d.checked=true;p.checked=true;i.value=35;apply()};apply()})();
 </script>
