@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Italia Gonzalez | Marketing, Content and Design</title>
+<title>Meet Italia | Creative Portfolio</title>
 <meta name="description" content="Portfolio of marketing campaigns, content and graphic design by Italia Gonzalez.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,15 +127,21 @@ dialog dd{margin:0}
 .about p{max-width:36rem}
 .contact a.big{font:700 clamp(1.4rem,5vw,2.6rem) var(--display);text-decoration:none;word-break:break-all}
 footer{padding:2rem 0;color:var(--muted);font-size:.9rem;border-top:2px dotted var(--line)}
+
+.intro-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:3rem;align-items:center}.eyebrow,.custom-label{font-size:.85rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}.hero h1{font-size:clamp(3rem,7.5vw,6.2rem);max-width:none}.intro-sub{font-size:clamp(1.35rem,3vw,2rem);margin-top:1rem}.portrait{margin:0 auto;max-width:290px;width:100%;padding:12px 12px 16px;background:var(--card);border:2px solid var(--line);border-radius:12px;transform:rotate(3deg);box-shadow:0 8px 0 var(--line),0 15px 28px var(--shadow)}.portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 35%;border-radius:5px}.portrait figcaption{text-align:center;font:500 1.1rem var(--display);padding-top:.65rem}.mode{font-size:.85rem;padding:.25rem .65rem}.controls #hSlider{appearance:none;height:9px;border-radius:20px;background:linear-gradient(90deg,hsl(0 65% 76%),hsl(60 65% 76%),hsl(120 65% 76%),hsl(180 65% 76%),hsl(240 65% 76%),hsl(300 65% 76%),hsl(360 65% 76%))}.controls #hSlider::-webkit-slider-thumb{appearance:none;width:19px;height:19px;background:var(--card);border:2px solid var(--focus);border-radius:50%}.controls #hSlider::-moz-range-thumb{width:16px;height:16px;background:var(--card);border:2px solid var(--focus);border-radius:50%}
+:root[data-mode=dark]{color-scheme:dark;--bg:hsl(var(--h) 30% 13%);--dot:hsl(var(--h) 32% 24%);--ink:#f5efff;--muted:#d0c9df;--card:hsl(var(--h) 22% 20%);--line:hsl(var(--h) 28% 34%);--stroke:hsl(var(--h) 45% 45%);--pink:hsl(calc(var(--h) + 140) 35% 34%);--pink-d:hsl(calc(var(--h) + 140) 65% 73%);--focus:#f2d8ff;--shadow:#0005}
+[data-mode=dark] body{background-image:radial-gradient(circle at 85% 6%,hsl(var(--h) 40% 25% / .65),transparent 36%),radial-gradient(circle at 8% 55%,hsl(var(--h) 35% 20% / .65),transparent 34%),radial-gradient(var(--dot) 1.6px,transparent 1.9px)}
+[data-mode=dark] header,[data-mode=dark] .controls,[data-mode=dark] .panel,[data-mode=dark] .stickers li,[data-mode=dark] .search,[data-mode=dark] .btn.ghost,[data-mode=dark] .filters button,[data-mode=dark] .tabs button,[data-mode=dark] .card,[data-mode=dark] dialog{background:var(--card);border-color:var(--line)}[data-mode=dark] .filters button[aria-pressed=true],[data-mode=dark] .tabs button[aria-selected=true]{background:var(--pink)}[data-mode=dark] .btn,[data-mode=dark] .arrow{border-color:var(--line)}[data-mode=dark] .search .go{color:#242033}[data-mode=dark] .card .tag.star{color:var(--card)}[data-mode=dark] .controls #hSlider{background:linear-gradient(90deg,hsl(0 45% 35%),hsl(60 45% 35%),hsl(120 45% 35%),hsl(180 45% 35%),hsl(240 45% 35%),hsl(300 45% 35%),hsl(360 45% 35%))}
+.radio{position:fixed;bottom:1rem;right:1rem;z-index:4;max-width:min(320px,calc(100vw - 2rem));background:var(--card);border:2px solid var(--line);border-radius:18px;padding:.65rem 1rem;box-shadow:0 5px 20px var(--shadow)}.radio summary{cursor:pointer;font-weight:700}.radio p{font-size:.85rem;margin:.5rem 0}.radio audio{width:100%;height:36px}.radio input{max-width:100%;font-size:.8rem}.radio a{font-size:.85rem}footer{padding-bottom:5rem}@media(max-width:700px){.intro-grid{grid-template-columns:1fr;gap:1.5rem}.portrait{max-width:230px}.hero h1{font-size:clamp(3rem,12vw,5rem)}header .wrap{flex-wrap:wrap;gap:.4rem}nav{gap:.1rem}nav a{padding:.2rem .4rem}.controls{gap:.7rem}.radio{bottom:.6rem;right:.6rem}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a class="logo" href="#top">Italia Gonzalez</a>
+    <a class="logo" href="#top">meet italia.</a>
     <nav aria-label="Main">
       <a href="#work">Work</a><a href="#featured">Magazine</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
-    </nav>
+    <button class="btn ghost mode" id="mode" type="button" aria-pressed="false">☾ Night mode</button></nav>
   </div>
 </header>
 
@@ -145,16 +151,17 @@ footer{padding:2rem 0;color:var(--muted);font-size:.9rem;border-top:2px dotted v
     <span class="deco sparkle s1" aria-hidden="true">&#10022;</span>
     <span class="deco sparkle s2" aria-hidden="true">&#10022;</span>
     <ul class="stickers" aria-label="What I do"><li>marketing</li><li>content creation</li><li>graphic design</li><li>web design</li></ul>
-    <h1 id="headline">I make brands easy to notice.</h1>
-    <p class="lead">Marketing, content creation and graphic design from a computer science student pursuing a career in web design. Play with the sliders and the whole page changes.</p>
-    <div class="controls" role="group" aria-label="Page style">
+    <div class="intro-grid"><div><p class="eyebrow">✦ WELCOME TO MY LITTLE CORNER OF THE INTERNET</p><h1 id="headline">Hi, I’m Italia!</h1><h2 class="intro-sub">A creative mind with a technical side.</h2>
+    <p class="lead">I’m Italia Gonzalez, a Computer Science student at UTRGV, marketing creative, graphic designer and aspiring web designer from McAllen, Texas. I love bringing ideas to life through design and visual storytelling.</p>
+    </div><figure class="portrait"><img src="images/italia-headshot.webp" alt="Portrait of Italia Gonzalez"><figcaption>the face behind the designs ♡</figcaption></figure></div><p class="custom-label">Make yourself at home — customize your experience.</p><div class="controls" role="group" aria-label="Page style">
       <label>Weight <input id="wSlider" type="range" min="300" max="700" value="700"></label>
       <label>Width <input id="wdSlider" type="range" min="75" max="125" value="100"></label>
       <label>Theme color <input id="hSlider" type="range" min="0" max="360" value="215"></label>
     </div>
     <div class="cta">
-      <a class="search" href="#work"><span><mark>worth hiring?</mark> see my work</span><span class="go" aria-hidden="true">&#8593;</span></a>
+      <a class="search" href="#work"><span><mark>come explore</mark> my work</span><span class="go" aria-hidden="true">&#8599;</span></a>
       <a class="btn ghost" href="#contact">Get in touch</a>
+      <a class="btn ghost" href="Italia-Gonzalez-Resume.pdf" target="_blank" rel="noopener">View Résumé ↗</a>
     </div>
   </div>
 
@@ -194,10 +201,11 @@ footer{padding:2rem 0;color:var(--muted);font-size:.9rem;border-top:2px dotted v
       <div class="panel">
         <strong>Currently</strong>
         <ul>
-          <li>Studying Computer Science, web design focus</li>
+          <li>Studying Computer Science, web design focus</li><li>Anticipated graduation: May 2028</li>
           <li>Open to internships and freelance projects</li>
           <li>Location: McAllen, Texas</li>
         </ul>
+        <a class="btn ghost" href="Italia-Gonzalez-Resume.pdf" download>Download Résumé ↓</a>
       </div>
     </div>
   </section>
@@ -218,6 +226,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.9rem;border-top:2px dotted v
 </main>
 <footer><div class="wrap">&copy; <span id="yr"></span> Italia Gonzalez.</div></footer>
 
+<details class="radio"><summary>♫ Italia’s little radio</summary><p><strong>Human Nature</strong> · Michael Jackson<br>One of my personal favorites ♡</p><audio id="bgMusic" controls loop preload="none"></audio><p id="musicNote">Choose a local audio file to listen privately.</p><input id="musicFile" type="file" accept="audio/*" aria-label="Choose background music"><p><a href="https://www.youtube.com/results?search_query=Michael+Jackson+Human+Nature+official" target="_blank" rel="noopener">Find the song on YouTube ↗</a></p></details>
 <dialog id="dlg" aria-labelledby="dTitle">
   <div class="viewer" id="viewer"><div class="track" id="track" tabindex="0" aria-label="Project images, swipe or use arrow keys"></div><button class="arrow prev" id="prev" type="button" aria-label="Previous image">&#8249;</button><button class="arrow next" id="next" type="button" aria-label="Next image">&#8250;</button><div class="dots" id="dots"></div></div>
   <div class="body">
@@ -617,6 +626,8 @@ $("#copy").onclick = async () => {
   catch { $("#status").textContent = "Copy failed. Select the address above instead."; }
 };
 $("#yr").textContent = new Date().getFullYear();
+
+(()=>{const r=document.documentElement,m=document.getElementById('mode'),h=document.getElementById('hSlider'),a=document.getElementById('bgMusic');let localUrl;const get=k=>{try{return localStorage.getItem(k)}catch{return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};function mode(v){r.dataset.mode=v;m.textContent=v==='dark'?'☀ Day mode':'☾ Night mode';m.setAttribute('aria-pressed',String(v==='dark'));save('italia-mode',v)}mode(get('italia-mode')==='dark'?'dark':'light');m.onclick=()=>mode(r.dataset.mode==='dark'?'light':'dark');const old=get('italia-hue');if(old!==null&&Number.isFinite(+old)){h.value=old;r.style.setProperty('--h',h.value)}h.addEventListener('input',()=>save('italia-hue',h.value));a.volume=.25;document.getElementById('musicFile').addEventListener('change',e=>{if(!e.target.files[0])return;a.pause();if(localUrl)URL.revokeObjectURL(localUrl);localUrl=URL.createObjectURL(e.target.files[0]);a.src=localUrl;document.getElementById('musicNote').textContent='Ready to play — music stays off until you press play.'});document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO')a.pause();else if(e.target===a)document.querySelectorAll('video').forEach(v=>v.pause())},true)})();
 </script>
 </body>
 </html>
