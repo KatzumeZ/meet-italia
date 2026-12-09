@@ -147,7 +147,7 @@ body{background-image:radial-gradient(circle at 85% 6%,rgb(255 255 255/.95),tran
 .appearance{margin-top:.8rem;max-width:42rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.65rem 1rem}
 .appearance summary{cursor:pointer;font-weight:700}.appearance-options{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;align-items:center;padding-top:.7rem;font-size:.9rem}.appearance-options label{display:flex;align-items:center;gap:.4rem}.appearance-options input{accent-color:var(--pink-d)}.appearance-options input[type=range]{width:7rem}.appearance-options button{font-size:.85rem}
 </style>
-<style>.impact{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:1.2rem;margin:1.2rem 0;color:var(--ink)}.impact[hidden]{display:none}.impact h3{margin:0 0 .4rem}.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.65rem}.impact-stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.65rem .8rem}.impact-stat strong{display:block;font-size:1.55rem;line-height:1.2;color:var(--ink)}.impact-stat span,.impact small{color:var(--muted)}.impact small{display:block;margin-top:.65rem}.metric-tag{display:block;margin-top:.4rem;font-weight:700;color:var(--ink);font-size:.85rem}</style></head>
+<style>.impact{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:1.2rem;margin:1.2rem 0;color:var(--ink)}.impact[hidden]{display:none}.impact h3{margin:0 0 .4rem}.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.65rem}.impact-stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.65rem .8rem}.impact-stat strong{display:block;font-size:1.55rem;line-height:1.2;color:var(--ink)}.impact-stat span,.impact small{color:var(--muted)}.impact small{display:block;margin-top:.65rem}.metric-tag{display:block;margin-top:.4rem;font-weight:700;color:var(--ink);font-size:.85rem}</style><style>.card-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin-top:.75rem}.card-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12rem;min-width:0;padding:.5rem .15rem;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-align:center}.card-stat svg{width:1rem;height:1rem;color:var(--muted)}.card-stat strong{font-size:clamp(.9rem,2vw,1.15rem);line-height:1.2}.card-stat span{font-size:.7rem;color:var(--muted);line-height:1.2}</style><style>.work-heading{margin:1.6rem 0 .85rem}#videoGrid .cover{aspect-ratio:3/4}#videoGrid .cover img{object-fit:cover}</style></head>
 <body>
 <header>
   <div class="wrap">
@@ -186,7 +186,8 @@ body{background-image:radial-gradient(circle at 85% 6%,rgb(255 255 255/.95),tran
       <div class="impact"><h3>Social media impact.</h3><p>Account-wide results for UTRGV Engaged Scholarship &amp; Learning during Fall 2026, reflecting the team’s collective marketing efforts.</p><div class="impact-grid"><div class="impact-stat"><strong>89,020</strong><span>Combined organic views</span></div><div class="impact-stat"><strong>59,909</strong><span>Instagram organic views · +137.6%</span></div><div class="impact-stat"><strong>13.4K</strong><span>Instagram reach · +211.5%</span></div><div class="impact-stat"><strong>1.8K</strong><span>Instagram interactions · +129%</span></div><div class="impact-stat"><strong>29,111</strong><span>Facebook organic views · +2.1%</span></div><div class="impact-stat"><strong>125</strong><span>Instagram posts and stories · +45.3% publishing</span></div><div class="impact-stat"><strong>5h 53m</strong><span>Facebook watch time · +171.6%</span></div><div class="impact-stat"><strong>0</strong><span>Paid ad views on both platforms</span></div></div><small>Source: Meta Business Suite, September 1–December 9, 2026. Growth compared with the preceding reporting period. Platform-specific organic totals are summed without adding crossposted views a second time.</small></div>
       <div class="impact"><h3>Creativity with impact.</h3><p>Performance across four selected social posts for UTRGV Engaged Scholarship &amp; Learning.</p><div class="impact-grid"><div class="impact-stat"><strong>15,052</strong><span>Content views</span></div><div class="impact-stat"><strong>413</strong><span>Interactions</span></div><div class="impact-stat"><strong>320</strong><span>Likes</span></div><div class="impact-stat"><strong>62</strong><span>Shares</span></div></div><small>Includes the ES² flying flyers reel (5,619 views, 49 shares), Rapunzel, Borrow a Piece of Paper and Meet the Team. Insights as of December 9, 2026; includes Facebook views where crossposted.</small></div>
       <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
-      <div class="grid" id="grid"></div>
+      <div id="designGroup"><h3 class="work-heading">Graphic Design &amp; Social Content</h3><div class="grid" id="grid"></div></div>
+      <div id="videoGroup"><h3 class="work-heading">Short-Form Video &amp; Reels</h3><div class="grid" id="videoGrid"></div><div class="impact" id="reelTotals"><h3>Featured reel performance</h3><div class="impact-grid"><div class="impact-stat"><strong>12,432</strong><span>Total views</span></div><div class="impact-stat"><strong>258</strong><span>Likes</span></div><div class="impact-stat"><strong>51</strong><span>Shares</span></div></div><small>Three reels with available analytics, as of December 9, 2026.</small></div></div>
     </div>
   </section>
 
@@ -627,24 +628,33 @@ function makeCard(p){
   m.innerHTML = "<h3></h3><span class='tag'></span>";
   m.querySelector("h3").textContent = p.title;
   m.querySelector(".tag").textContent = (p.feat ? "Featured" : p.cat) + ((p.slides.length > 1 || p.unit === "videos") ? " \u00b7 " + p.slides.length + " " + (p.slides.length === 1 && p.unit === "videos" ? "video" : (p.unit || "slides")) : "");
-  if(p.stats){const t=document.createElement("span");t.className="metric-tag";t.textContent=p.stats.Views.toLocaleString()+" views";m.append(t);}
+  if(p.stats){
+    const stats = document.createElement("div"); stats.className = "card-stats";
+    const keys = ["Views", "Likes", p.stats.Shares > 0 ? "Shares" : "Viewers"];
+    const icons = {Views:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>', Likes:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>', Shares:'<path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/>', Viewers:'<circle cx="9" cy="8" r="3"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M17 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/>'};
+    keys.forEach(k=>{if(p.stats[k] == null)return;const b=document.createElement("span");b.className="card-stat";const n=document.createElement("strong");n.textContent=new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1}).format(p.stats[k]);n.title=p.stats[k].toLocaleString();const l=document.createElement("span");l.textContent=k;b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+icons[k]+'</svg>';b.append(n,l);stats.append(b);});m.append(stats);
+  }
   card.append(c, m);
   card.onclick = () => openProject(p);
   return card;
 }
 PROJECTS.filter(p => p.feat).forEach(p => $("#featGrid").appendChild(makeCard(p)));
 const works = PROJECTS.filter(p => !p.feat);
-const cats = ["All", ...new Set(works.map(p => p.cat))];
+const isVideo = p => p.unit === "videos";
+const cats = ["All", ...new Set(works.map(p => isVideo(p) ? "Video" : p.cat))];
 cats.forEach((c, i) => {
   const b = document.createElement("button");
   b.type = "button"; b.textContent = c; b.setAttribute("aria-pressed", i === 0);
   b.onclick = () => {
     document.querySelectorAll("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    document.querySelectorAll("#grid .card").forEach(card => card.hidden = !(c === "All" || card.dataset.cat === c));
+    document.querySelectorAll("#grid .card, #videoGrid .card").forEach(card => card.hidden = !(c === "All" || card.dataset.cat === c));
+    $("#designGroup").hidden = !$("#grid").querySelector(".card:not([hidden])");
+    $("#videoGroup").hidden = !$("#videoGrid").querySelector(".card:not([hidden])");
   };
   $("#filters").appendChild(b);
 });
-works.forEach(p => $("#grid").appendChild(makeCard(p)));
+works.filter(p => !isVideo(p)).forEach(p => $("#grid").appendChild(makeCard(p)));
+works.filter(isVideo).sort((a,b)=>(b.stats?.Views || 0)-(a.stats?.Views || 0)).forEach(p=>{const card=makeCard(p);card.dataset.cat="Video";$("#videoGrid").appendChild(card);});
 
 /* project dialog with swipeable slideshow */
 const dlg = $("#dlg"), track = $("#track"), dots = $("#dots");
