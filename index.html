@@ -133,6 +133,19 @@ footer{padding:2rem 0;color:var(--muted);font-size:.9rem;border-top:2px dotted v
 [data-mode=dark] body{background-image:radial-gradient(circle at 85% 6%,hsl(var(--h) 40% 25% / .65),transparent 36%),radial-gradient(circle at 8% 55%,hsl(var(--h) 35% 20% / .65),transparent 34%),radial-gradient(var(--dot) 1.6px,transparent 1.9px)}
 [data-mode=dark] header,[data-mode=dark] .controls,[data-mode=dark] .panel,[data-mode=dark] .stickers li,[data-mode=dark] .search,[data-mode=dark] .btn.ghost,[data-mode=dark] .filters button,[data-mode=dark] .tabs button,[data-mode=dark] .card,[data-mode=dark] dialog{background:var(--card);border-color:var(--line)}[data-mode=dark] .filters button[aria-pressed=true],[data-mode=dark] .tabs button[aria-selected=true]{background:var(--pink)}[data-mode=dark] .btn,[data-mode=dark] .arrow{border-color:var(--line)}[data-mode=dark] .search .go{color:#242033}[data-mode=dark] .card .tag.star{color:var(--card)}[data-mode=dark] .controls #hSlider{background:linear-gradient(90deg,hsl(0 45% 35%),hsl(60 45% 35%),hsl(120 45% 35%),hsl(180 45% 35%),hsl(240 45% 35%),hsl(300 45% 35%),hsl(360 45% 35%))}
 .radio{position:fixed;bottom:1rem;right:1rem;z-index:4;max-width:min(320px,calc(100vw - 2rem));background:var(--card);border:2px solid var(--line);border-radius:18px;padding:.65rem 1rem;box-shadow:0 5px 20px var(--shadow)}.radio summary{cursor:pointer;font-weight:700}.radio p{font-size:.85rem;margin:.5rem 0}.radio audio{width:100%;height:36px}.radio input{max-width:100%;font-size:.8rem}.radio a{font-size:.85rem}footer{padding-bottom:5rem}@media(max-width:700px){.intro-grid{grid-template-columns:1fr;gap:1.5rem}.portrait{max-width:230px}.hero h1{font-size:clamp(3rem,12vw,5rem)}header .wrap{flex-wrap:wrap;gap:.4rem}nav{gap:.1rem}nav a{padding:.2rem .4rem}.controls{gap:.7rem}.radio{bottom:.6rem;right:.6rem}}
+
+/* Accessible appearance preferences */
+:root{--dot-strength:35%;--reading-paper:rgb(255 255 255 / .88);--dot-layer:radial-gradient(color-mix(in srgb,var(--dot) var(--dot-strength),transparent) 1.6px,transparent 1.9px)}
+:root[data-mode=dark]{--reading-paper:color-mix(in srgb,var(--card) 94%,transparent)}
+body{background-image:radial-gradient(circle at 85% 6%,rgb(255 255 255/.95),transparent 36%),radial-gradient(circle at 8% 55%,rgb(255 255 255/.75),transparent 34%),var(--dot-layer)}
+[data-mode=dark] body{background-image:radial-gradient(circle at 85% 6%,hsl(var(--h) 40% 25% / .65),transparent 36%),radial-gradient(circle at 8% 55%,hsl(var(--h) 35% 20% / .65),transparent 34%),var(--dot-layer)}
+:root[data-pattern=plain] body{background-image:none}
+.reading-paper,.hero .lead,.sub:not(:empty){background:var(--reading-paper);border-radius:16px;padding:.8rem 1rem}
+.reading-paper{padding:1.3rem 1.5rem;align-self:start}
+.reading-paper p:last-child{margin-bottom:0}
+:root[data-paper=off] .reading-paper,:root[data-paper=off] .hero .lead,:root[data-paper=off] .sub:not(:empty){background:transparent}
+.appearance{margin-top:.8rem;max-width:42rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.65rem 1rem}
+.appearance summary{cursor:pointer;font-weight:700}.appearance-options{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;align-items:center;padding-top:.7rem;font-size:.9rem}.appearance-options label{display:flex;align-items:center;gap:.4rem}.appearance-options input{accent-color:var(--pink-d)}.appearance-options input[type=range]{width:7rem}.appearance-options button{font-size:.85rem}
 </style>
 </head>
 <body>
@@ -158,6 +171,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.9rem;border-top:2px dotted v
       <label>Width <input id="wdSlider" type="range" min="75" max="125" value="100"></label>
       <label>Theme color <input id="hSlider" type="range" min="0" max="360" value="215"></label>
     </div>
+    <details class="appearance"><summary>✦ Background &amp; readability</summary><div class="appearance-options"><label><input id="showDots" type="checkbox" checked> Show dots</label><label>Dot intensity <input id="dotIntensity" type="range" min="0" max="100" value="35"><output id="dotValue" for="dotIntensity">35%</output></label><label><input id="showPaper" type="checkbox" checked> Reading backgrounds</label><button class="btn ghost" id="resetAppearance" type="button">Reset background</button></div></details>
     <div class="cta">
       <a class="search" href="#work"><span><mark>come explore</mark> my work</span><span class="go" aria-hidden="true">&#8599;</span></a>
       <a class="btn ghost" href="#contact">Get in touch</a>
@@ -193,7 +207,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.9rem;border-top:2px dotted v
 
   <section id="about">
     <div class="wrap about">
-      <div>
+      <div class="reading-paper">
         <h2>About</h2>
         <p>I'm a computer science student pursuing a career in web design, and I work as a Marketing Coordinator at UTRGV Engaged Scholarship &amp; Learning. I plan social content, design flyers and posters, and make short videos for the office.</p>
         <p>Before that I was Chief Editor of my high school's student life magazine, Bulldog Bytes. I'm looking for internships and freelance projects in marketing and design.</p>
@@ -628,6 +642,8 @@ $("#copy").onclick = async () => {
 $("#yr").textContent = new Date().getFullYear();
 
 (()=>{const r=document.documentElement,m=document.getElementById('mode'),h=document.getElementById('hSlider'),a=document.getElementById('bgMusic');let localUrl;const get=k=>{try{return localStorage.getItem(k)}catch{return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};function mode(v){r.dataset.mode=v;m.textContent=v==='dark'?'☀ Day mode':'☾ Night mode';m.setAttribute('aria-pressed',String(v==='dark'));save('italia-mode',v)}mode(get('italia-mode')==='dark'?'dark':'light');m.onclick=()=>mode(r.dataset.mode==='dark'?'light':'dark');const old=get('italia-hue');if(old!==null&&Number.isFinite(+old)){h.value=old;r.style.setProperty('--h',h.value)}h.addEventListener('input',()=>save('italia-hue',h.value));a.volume=.25;document.getElementById('musicFile').addEventListener('change',e=>{if(!e.target.files[0])return;a.pause();if(localUrl)URL.revokeObjectURL(localUrl);localUrl=URL.createObjectURL(e.target.files[0]);a.src=localUrl;document.getElementById('musicNote').textContent='Ready to play — music stays off until you press play.'});document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO')a.pause();else if(e.target===a)document.querySelectorAll('video').forEach(v=>v.pause())},true)})();
+
+(()=>{const r=document.documentElement,d=document.getElementById('showDots'),i=document.getElementById('dotIntensity'),p=document.getElementById('showPaper'),o=document.getElementById('dotValue');const key='italia-reading';try{const v=JSON.parse(localStorage.getItem(key)||'{}');d.checked=v.dots!==false;p.checked=v.paper!==false;if(typeof v.intensity==='number'&&v.intensity>=0&&v.intensity<=100)i.value=v.intensity}catch{}function apply(){r.dataset.pattern=d.checked?'dots':'plain';r.dataset.paper=p.checked?'on':'off';r.style.setProperty('--dot-strength',i.value+'%');o.value=i.value+'%';i.disabled=!d.checked;try{localStorage.setItem(key,JSON.stringify({dots:d.checked,paper:p.checked,intensity:Number(i.value)}))}catch{}}[d,i,p].forEach(e=>e.addEventListener('input',apply));document.getElementById('resetAppearance').onclick=()=>{d.checked=true;p.checked=true;i.value=35;apply()};apply()})();
 </script>
 </body>
 </html>
