@@ -169,6 +169,14 @@ html{font-size:100%}body{font-size:calc(1.0625rem * var(--reading-scale,1))}
 <style>
 .hero .appearance{width:fit-content;max-width:100%;padding:.3rem .5rem;margin-top:1.2rem}.hero .appearance[open]{width:min(100%,42rem);padding:.65rem}.hero .appearance summary{min-height:44px;display:list-item;padding:.55rem .8rem}.hero .appearance .controls{width:100%;max-width:100%;margin-top:.7rem;box-shadow:none;padding:.75rem;box-sizing:border-box}.hero .appearance .appearance-options{padding:.75rem}.radio summary{display:flex;align-items:center;gap:.65rem;min-height:44px;list-style:none}.radio summary::-webkit-details-marker{display:none}.radio summary::after{content:'▾';margin-left:auto}.radio[open] summary::after{content:'▴'}.radio summary .radio-tape,.radio:not([open]) summary .radio-tape{display:block;width:54px;height:auto;margin:0;flex:none}.radio[open] summary .radio-tape{width:72px}html[data-contrast=on] .radio summary .radio-tape,html[data-pattern=plain] .radio summary .radio-tape{display:none!important}.radio summary:focus-visible,.appearance summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 </style><style id="no-clouds">.cloud-art,.cloud-image,.ocean-art{display:none!important;visibility:hidden!important}</style>
+<style>
+.contact-form{display:grid;gap:1rem;max-width:44rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:1.4rem;padding:clamp(1rem,3vw,1.75rem);box-shadow:0 4px 0 var(--line);margin-bottom:1.8rem}
+.contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.contact-form label{display:grid;gap:.35rem;font-weight:700;min-width:0}
+.contact-form input:not([type=hidden]),.contact-form select,.contact-form textarea{width:100%;min-width:0;min-height:44px;border:1px solid var(--muted);border-radius:.65rem;padding:.7rem .85rem;background:var(--card);color:var(--ink);font:inherit;box-sizing:border-box}
+.contact-form textarea{resize:vertical}.contact-form .btn{justify-self:start;min-height:44px}.contact-note{margin:0;color:var(--muted);font-size:.9em}.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--muted);opacity:1}
+@media(max-width:600px){.contact-fields{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to main content</a><header>
@@ -245,8 +253,19 @@ html{font-size:100%}body{font-size:calc(1.0625rem * var(--reading-scale,1))}
 </section>
 <section class="contact" id="contact">
 <div class="wrap">
-<h2>Contact</h2>
-<p class="sub">Have a project or role in mind? Send a note.</p>
+<h2>Let's create something together!</h2>
+<p class="sub">Have a job opportunity, creative project, or just want to say hello? I'd love to hear from you.</p>
+<form class="contact-form" id="contactForm" action="https://formsubmit.co/italiamgonzalez@gmail.com" method="POST">
+<div class="contact-fields"><label for="contactName">Your name<input id="contactName" name="name" autocomplete="name" required maxlength="120" placeholder="Your name"></label>
+<label for="contactEmail">Your email<input id="contactEmail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label></div>
+<label for="contactTopic">What brings you here?<select id="contactTopic" name="topic"><option>Job or internship opportunity</option><option>Freelance project</option><option>Creative collaboration</option><option>Just saying hello</option><option>Other</option></select></label>
+<label for="contactMessage">Your message<textarea id="contactMessage" name="message" rows="5" required maxlength="5000" placeholder="Tell me a little about what you have in mind..."></textarea></label>
+<input type="hidden" name="_subject" value="New message from meet italia.">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+<p class="contact-note">Your message is delivered through FormSubmit. Please don't include sensitive information.</p>
+<button class="btn" type="submit">Send a message ✉</button>
+</form>
+<p>Prefer to reach out directly?</p>
 <a class="big" href="mailto:italiamgonzalez@gmail.com" id="email">italiamgonzalez@gmail.com</a>
 <div class="cta">
 <button class="btn" id="copy" type="button">Copy email</button>
