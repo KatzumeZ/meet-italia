@@ -177,6 +177,10 @@ html{font-size:100%}body{font-size:calc(1.0625rem * var(--reading-scale,1))}
 .contact-form textarea{resize:vertical}.contact-form .btn{justify-self:start;min-height:44px}.contact-note{margin:0;color:var(--muted);font-size:.9em}.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--muted);opacity:1}
 @media(max-width:600px){.contact-fields{grid-template-columns:1fr}}
 </style>
+<style>
+.eyebrow { font-size: .95rem; font-weight: 800; color: var(--ink); }
+.direct-contact-label { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to main content</a><header>
@@ -265,7 +269,7 @@ html{font-size:100%}body{font-size:calc(1.0625rem * var(--reading-scale,1))}
 <p class="contact-note">Your message is delivered through FormSubmit. Please don't include sensitive information.</p>
 <button class="btn" type="submit">Send a message ✉</button>
 </form>
-<p>Prefer to reach out directly?</p>
+<p class="direct-contact-label">Prefer to reach out directly?</p>
 <a class="big" href="mailto:italiamgonzalez@gmail.com" id="email">italiamgonzalez@gmail.com</a>
 <div class="cta">
 <button class="btn" id="copy" type="button">Copy email</button>
