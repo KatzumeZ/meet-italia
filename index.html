@@ -353,6 +353,18 @@ html .radio,html[data-large=on] .radio{position:fixed;bottom:calc(8px + env(safe
 :root[data-contrast=on] .welcome-selection{background:var(--card);color:var(--ink);border-color:currentColor}
 :root[data-contrast=on] .welcome-selection::before,:root[data-contrast=on] .welcome-selection::after{background:currentColor}
 </style>
+<style id="compact-mobile-radio">
+@media(max-width:700px){
+ html body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px));}
+ html .radio,html[data-large=on] .radio{left:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100vw - 24px);padding:4px 10px;}
+ html .radio[open],html[data-large=on] .radio[open]{width:min(320px,calc(100vw - 24px));padding:8px 12px;}
+ html .mobile-radio-bar{display:none!important;}
+ html .radio:not([open]) summary{padding:4px 2px;gap:8px;min-height:44px;}
+ html .radio:not([open]) summary::after{position:static;margin-left:4px;}
+ html .radio:not([open]) summary .radio-tape{width:38px;}
+ html .radio:not([open]) summary span{font-size:.9rem;}
+}
+</style>
 </head>
 <body><svg id="oceanScene" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="oceanWater" x2="0.3" y2="1"><stop stop-color="#85c9e5"/><stop offset=".55" stop-color="#a9e5e6"/><stop offset="1" stop-color="#e3f5ec"/></linearGradient>
